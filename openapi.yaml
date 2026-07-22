@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: Mujin-Style Robotic Cell Controller API
+  description: REST API for monitoring real-time cell state, controlling picking routines, and managing E-STOP faults.
+  version: 1.0.0
+paths:
+  /v1/cell/status:
+    get:
+      summary: Get Robotic Cell Status
+      description: Returns real-time health, vacuum gripper status, and safety curtain flags.
+      responses:
+        '200':
+          description: Operational status payload.
+          content:
+            application/json:
+              example:
+                cell_id: "PICK-CELL-01"
+                state: "RUNNING"
+                vacuum_pressure_kpa: -85.2
+                e_stop_triggered: false
+
+  /v1/cell/pick-routine:
+    post:
+      summary: Trigger Auto-Pick Routine
+      description: Initiates dynamic trajectory motion planning for palletizing.
+      responses:
+        '202':
+          description: Routine accepted and queued.
+        '409':
+          description: Safety fault active or cell locked.
